@@ -1,6 +1,6 @@
 # yt-pub-x3
 
-[![yt-pub-x3](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![yt-pub-x3](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-yt-pub-x3/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,12 +10,12 @@ yt-pub-x3 es una única cola de publicación para quienes tienen varios canales.
 
 ## 📖 Guía de uso
 
-Guía completa: **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa: **https://linnoff88-dev.github.io/arckhe-yt-pub-x3/guia/es/**
 
 ## Pídele a tu IA que lo analice
 
 ```text
-Lee el proyecto yt-pub-x3 en https://github.com/linnoff88-dev/yt-pub-x3 (el README explica todo, incluida la instalación).
+Lee el proyecto yt-pub-x3 en https://github.com/linnoff88-dev/arckhe-yt-pub-x3 (el README explica todo, incluida la instalación).
 Después, revisa cómo publico actualmente y respóndeme en portugués sencillo:
 1. ¿Qué canales y redes tengo, y dónde una falla hace que hoy se caiga más de un destino?
 2. ¿Qué resolvería yt-pub-x3 para mí y qué no resolvería?
@@ -34,7 +34,7 @@ No instales, no cambies ni publiques nada. Muéstrame el plan, empieza con una s
 Requiere Linux, Python 3 con `PyYAML` y `cryptography`, `ffmpeg`/`ffprobe` y `gh` para alojar medios de Metricool.
 
 ```bash
-git clone https://github.com/linnoff88-dev/yt-pub-x3 && cd yt-pub-x3
+git clone https://github.com/linnoff88-dev/arckhe-yt-pub-x3 && cd yt-pub-x3
 pip install -r requirements.txt
 python3 -m unittest tests/test_x3.py
 cp canais/_exemplo.yaml canais/meucanal.yaml   # ajuste os dados do canal
