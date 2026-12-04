@@ -1,6 +1,6 @@
 # yt-pub-x3
 
-[![yt-pub-x3](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-yt-pub-x3/guia/en/)
+[![yt-pub-x3](https://linnoff88-dev.github.io/arckhe-yt-pub-x3/guia/)](https://linnoff88-dev.github.io/arckhe-yt-pub-x3/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
