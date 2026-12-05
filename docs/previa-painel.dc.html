@@ -1,288 +1,35 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<title>YT-Pub X3 Master</title>
-<script src="https://linnoff88-dev.github.io/arckhe-yt-pub-x3/docs/"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body>
-<x-dc>
-<helmet>
-<style>
-:root{--bg:#0f1117;--card:#1a1d27;--border:#2a2d3a;--text:#e4e4e7;--muted:#a1a1aa;--accent:#818cf8;--acc2:#6366f1;--green:#4ade80;--yellow:#6c67bd;--red:#f87171;--blue:#60a5fa;--pink:#f472b6;--violet:#a78bfa}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;line-height:1.4}
-*{box-sizing:border-box}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-h1,h2,h3{margin:0;line-height:1.2}
-.wrap{max-width:1800px;margin:0 auto;padding:18px 16px 40px}
-header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
-header h1{font-size:22px;font-weight:700}
-header h1 span{color:var(--accent)}
-.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:13px}
-.badge{padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card)}
-.badge.p{color:var(--yellow);border-color:rgba(234,179,8,.4)}
-.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
-.s{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
-.s b{display:block;font-size:24px;font-weight:700}
-.s span{color:var(--muted);font-size:13px}
-.green{color:var(--green)}.yellow{color:var(--yellow)}.red{color:var(--red)}.blue{color:var(--blue)}.pink{color:var(--pink)}.violet{color:var(--violet)}.mut{color:var(--muted)}
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.f{min-height:38px;padding:4px 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--muted)}
-.f.on{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:12px}
-.inst{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:8px;padding:12px;min-width:0}
-.inst.warn{border-left-color:var(--yellow)}.inst.bad{border-left-color:var(--red)}.inst.off{border-left-color:#52525b}
-.ih{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
-.ih h2{font-size:16px;font-weight:700}
-.ih small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--green)}
-.dot.warn{background:var(--yellow)}.dot.bad{background:var(--red)}.dot.off{background:#71717a}
-.tag{flex:none;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06)}
-.pipes{display:flex;gap:8px;margin-bottom:10px}
-.pipe{flex:1;min-width:0;border-radius:6px;padding:8px 10px;background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.18)}
-.pipe.rs{background:rgba(244,114,182,.06);border-color:rgba(244,114,182,.2)}
-.pt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
-.pn{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
-.pn b{font-size:20px}
-.pn span{font-size:13px;font-weight:700;color:var(--yellow)}
-.pl{font-size:13px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
-.pl strong{color:var(--text);font-weight:600}
-.tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:8px}
-th{color:var(--muted);font-weight:500;text-align:right;padding:2px 5px}
-td{text-align:right;padding:2px 5px;font-variant-numeric:tabular-nums}
-th:first-child,td:first-child{text-align:left}
-.chart{background:rgba(255,255,255,.03);border-radius:6px;padding:6px 8px;margin-bottom:8px}
-.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;color:var(--muted);font-size:13px}
-.ct{display:flex;gap:3px}
-.cb{min-width:38px;min-height:30px;padding:1px 6px;font-size:12px;border:0;border-radius:4px;background:rgba(255,255,255,.08);color:var(--muted)}
-.cb.on{background:var(--acc2);color:#fff}
-svg{display:block;width:100%;height:58px}
-.cf{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:2px}
-.open{width:100%;min-height:40px;background:rgba(99,102,241,.16);border:1px solid rgba(129,140,248,.4);border-radius:6px;font-weight:600;color:#c7d2fe}
-.open:hover{background:rgba(99,102,241,.3)}
-.back{min-height:40px;padding:4px 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;margin-bottom:12px}
-.dt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:10px}
-.dt h2{font-size:21px}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:12px}
-.t{min-height:44px;padding:6px 18px;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--muted);font-weight:600}
-.t.on{color:var(--text);border-bottom-color:var(--accent)}
-.box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px}
-.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
-.hs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.h{font-size:13px;font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:4px;background:rgba(255,255,255,.07)}
-.fit{margin:8px 0 0;color:var(--muted)}
-.fit.no{color:var(--red)}
-.sw{min-height:42px;min-width:116px;padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,.05);font-weight:600}
-.sw.on{background:#166534;border-color:#22c55e;color:#dcfce7}
-.conns{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.conn{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:4px}
-.conn h3{font-size:15px}.conn p{margin:0;color:var(--muted)}.conn .st2{color:var(--text);font-weight:600}
-.conn .sw{margin-top:6px;width:100%}
-.sec{font-size:15px;font-weight:700;margin:14px 0 8px}
-.vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:10px}
-.v{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;min-width:0}
-.v h3{font-size:14.5px;font-weight:600}
-.v .m{color:var(--muted);font-size:13px}
-.ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
-.d{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:6px;padding:8px}
-.n{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
-.st{font-weight:700;margin-top:1px}
-.st.ok{color:var(--green)}.st.err{color:var(--red)}.st.wait{color:var(--yellow)}.st.pause,.st.skip{color:var(--muted)}
-.why{font-size:13px;color:var(--muted)}
-.as{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.a{min-height:38px;padding:2px 10px;background:transparent;border:1px solid #3f3f50;border-radius:5px;font-size:13px}
-.a:hover{border-color:var(--accent)}
-.note{color:var(--muted);font-size:13px;margin:12px 0 0}
-.links{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
-.lk{display:inline-flex;align-items:center;min-height:34px;padding:3px 9px;border:1px solid var(--border);border-radius:5px;background:rgba(255,255,255,.04);color:#c7d2fe;font-size:13px;text-decoration:none}
-.lk:hover{border-color:var(--accent);color:#fff}
-.pipe.cut{background:rgba(96,165,250,.07);border-color:rgba(96,165,250,.25);margin-bottom:10px}
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</helmet>
-<div class="wrap">
-  <header>
-    <h1><span>YT-Pub</span> X3 Master</h1>
-    <div class="meta">
-      <span class="badge p">Prévia: os botões nêo publicam nada</span>
-      <span class="badge">1 processo · 1 painel</span>
-      <span>Dados de 18/11 00:33</span>
-    </div>
-  </header>
-
-  <div class="sum">
-    <div class="s"><b>{{total}}</b><span>Canais</span></div>
-    <div class="s"><b class="green">{{pub24}}</b><span>Publicados em 24 h</span></div>
-    <div class="s"><b class="yellow">{{filaT}}</b><span>Na fila de imports</span></div>
-    <div class="s"><b class="pink">{{comRs}}</b><span>Canais com RS</span></div>
-    <div class="s"><b class="red">{{naoCabem}}</b><span>Nêo cabem nos horários</span></div>
-    <div class="s"><b class="mut">{{pausados}}</b><span>Imports pausados</span></div>
-    <div class="s"><b class="red">{{errT}}</b><span>Erros de import (histórico)</span></div>
-  </div>
-
-  <sc-if value="{{semSel}}" hint-placeholder-val="{{true}}">
-    <div class="filters">
-      <sc-for list="{{filtros}}" as="f" hint-placeholder-count="4">
-        <button type="button" class="{{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button>
-      </sc-for>
-    </div>
-    <div class="grid">
-      <sc-for list="{{lista}}" as="c" hint-placeholder-count="6">
-        <div class="{{c.cardCls}}">
-          <div class="ih">
-            <div>
-              <h2><span class="{{c.dotCls}}"></span>{{c.id}} <span class="green" style="font-size:13px">{{c.p24}} em 24 h</span></h2>
-              <small>{{c.titulo}}</small>
-            </div>
-            <span class="tag">{{c.estado}}</span>
-          </div>
-          <div class="links"><sc-for list="{{c.links}}" as="k" hint-placeholder-count="3"><a class="lk" href="{{k.u}}" target="_blank" rel="noopener" aria-label="{{k.aria}}">{{k.l}} ↗</a></sc-for></div>
-          <div class="pipes">
-            <div class="pipe">
-              <div class="pt green">Import YT</div>
-              <div class="pn"><b class="green">{{c.p24}}</b><span>{{c.prev}}/dia</span></div>
-              <div class="pl">Próx: <strong>{{c.prox}}</strong></div>
-              <div class="pl">Total: <strong>{{c.totPub}}</strong></div>
-            </div>
-            <div class="pipe rs">
-              <div class="pt pink">RS</div>
-              <div class="pn"><b class="pink">{{c.rsDia}}</b><span>{{c.rsPend}}</span></div>
-              <div class="pl"><strong>{{c.rsNome}}</strong></div>
-              <div class="pl">{{c.rsRede}}</div>
-            </div>
-          </div>
-          <sc-if value="{{c.corteOn}}" hint-placeholder-val="{{false}}">
-            <div class="pipe cut">
-              <div class="pt blue">Cortes de lives · ativo</div>
-              <div class="pn"><b class="blue">{{c.cut.h24}}</b><span>1/dia</span></div>
-              <div class="pl">Próx: <strong>{{c.cut.prox}}</strong> · Último: <strong>{{c.cut.ult}}</strong></div>
-              <div class="pl">{{c.cut.ok}} lives cortadas · {{c.cut.pe}} pendente · {{c.cut.er}} erros · {{c.cut.clips}} clips</div>
-            </div>
-          </sc-if>
-          <div class="tw"><table>
-            <thead><tr><th scope="col">Origem</th><th scope="col">Total</th><th scope="col">Pend</th><th scope="col">Pub</th><th scope="col">Erros</th><th scope="col">24h</th></tr></thead>
-            <tbody>
-              <sc-for list="{{c.linhas}}" as="l" hint-placeholder-count="4">
-                <tr><td class="{{l.cor}}">{{l.n}}</td><td>{{l.a}}</td><td class="yellow">{{l.b}}</td><td class="green">{{l.c}}</td><td class="{{l.eCls}}">{{l.d}}</td><td class="blue">{{l.e}}</td></tr>
-              </sc-for>
-            </tbody>
-          </table></div>
-          <div class="chart">
-            <div class="ch"><span>Publicações no YouTube</span>
-              <div class="ct"><sc-for list="{{c.periodos}}" as="p" hint-placeholder-count="3"><button type="button" class="{{p.cls}}" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.l}}</button></sc-for></div>
-            </div>
-            <svg viewBox="0 0 320 60" preserveAspectRatio="none" role="img" aria-label="{{c.aria}}">
-              <polygon points="{{c.area}}" fill="rgba(74,222,128,.12)"></polygon>
-              <polyline points="{{c.pts}}" fill="none" stroke="#4ade80" stroke-width="1.5" vector-effect="non-scaling-stroke"></polyline>
-            </svg>
-            <div class="cf"><span>{{c.ini}}</span><span>pico {{c.max}} · soma {{c.soma}}</span><span>17/11</span></div>
-          </div>
-          <button type="button" class="open" onClick="{{c.pick}}">Abrir canal</button>
-        </div>
-      </sc-for>
-    </div>
-    <p class="note">Metricool: números por marca, de 15 a 17/11. Canais da mesma marca mostram o mesmo total. Pend = posts já agendados.</p>
-  </sc-if>
-
-  <sc-if value="{{comSel}}" hint-placeholder-val="{{false}}">
-    <button type="button" class="back" onClick="{{voltar}}">‹ Todos os canais</button>
-    <div class="dt"><h2>{{sel.id}} · {{sel.titulo}}</h2><span class="tag">{{sel.estado}}</span></div>
-    <div class="links"><sc-for list="{{selLinks}}" as="k" hint-placeholder-count="3"><a class="lk" href="{{k.u}}" target="_blank" rel="noopener" aria-label="{{k.aria}}">{{k.l}} ↗</a></sc-for></div>
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" class="{{tabYt}}" aria-selected="{{isYt}}" onClick="{{goYt}}">Import YT</button>
-      <button type="button" role="tab" class="{{tabRs}}" aria-selected="{{isRs}}" onClick="{{goRs}}">RS</button>
-      <button type="button" role="tab" class="{{tabCut}}" aria-selected="{{isCut}}" onClick="{{goCut}}">Cortes</button>
-    </div>
-    <sc-if value="{{isYt}}" hint-placeholder-val="{{true}}">
-      <div class="box">
-        <div class="row">
-          <div><div class="mut">Publicaçêo no YouTube</div><strong>{{ytTxt}}</strong></div>
-          <button type="button" class="{{ytCls}}" aria-pressed="{{ytOn}}" onClick="{{toggleYt}}">{{ytBtn}}</button>
-        </div>
-        <div class="hs"><sc-for list="{{sel.horas}}" as="h" hint-placeholder-count="4"><span class="h">{{h}}</span></sc-for></div>
-        <p class="{{fitCls}}">{{fitTxt}}</p>
-        <p class="fit">Na fila de imports agora: {{sel.fila}}.</p>
-        <p class="fit">Capa: feita pelo Codex quando o YouTube permite. Short nêo leva capa.</p>
-      </div>
-    </sc-if>
-    <sc-if value="{{isRs}}" hint-placeholder-val="{{false}}">
-      <div class="conns">
-        <div class="conn">
-          <h3>Metricool</h3><p class="st2">{{metTitulo}}</p><p>{{metInfo}}</p>
-          <sc-if value="{{temMarca}}" hint-placeholder-val="{{true}}"><button type="button" class="{{rsCls}}" aria-pressed="{{rsOn}}" onClick="{{toggleRs}}">{{rsBtn}}</button></sc-if>
-        </div>
-        <div class="conn"><h3>Blotato</h3><p class="st2">Falta conectar</p><p>Precisa de conta e chave. O conector ainda será construído.</p></div>
-        <div class="conn"><h3>Upload-Post</h3><p class="st2">Desligado</p><p>O conector do yt-pub-livesx2 pode ser aproveitado.</p></div>
-      </div>
-      <p class="fit">Horário das redes: o mesmo do Import YT, com pelo menos 1 h entre posts da mesma marca.</p>
-    </sc-if>
-    <sc-if value="{{isCut}}" hint-placeholder-val="{{false}}">
-      <div class="box">
-        <div class="mut">Cortes de lives</div><strong>{{selCut.titulo}}</strong>
-        <p class="fit">{{selCut.info}}</p>
-        <sc-if value="{{selCut.tem}}" hint-placeholder-val="{{false}}">
-          <div class="hs"><sc-for list="{{selCut.horas}}" as="h" hint-placeholder-count="3"><span class="h">{{h}}</span></sc-for></div>
-          <p class="fit">{{selCut.ok}} lives cortadas de {{selCut.t}} · {{selCut.pe}} pendentes · {{selCut.er}} erros · {{selCut.clips}} clips gerados.</p>
-        </sc-if>
-      </div>
-    </sc-if>
-    <div class="sec">Vídeos do canal</div>
-    <sc-if value="{{temVideos}}" hint-placeholder-val="{{true}}">
-      <div class="vs">
-        <sc-for list="{{videos}}" as="v" hint-placeholder-count="4">
-          <div class="v">
-            <h3>{{v.t}}</h3><div class="m">{{v.f}}</div>
-            <div class="ds">
-              <sc-for list="{{v.ds}}" as="d" hint-placeholder-count="2">
-                <div class="d">
-                  <div class="n">{{d.nome}}</div><div class="{{d.cls}}">{{d.label}}</div><div class="why">{{d.why}}</div>
-                  <div class="as"><sc-for list="{{d.acoes}}" as="x" hint-placeholder-count="2"><button type="button" class="a" aria-label="{{x.aria}}" onClick="{{x.go}}">{{x.label}}</button></sc-for></div>
-                </div>
-              </sc-for>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-    </sc-if>
-    <sc-if value="{{semVideos}}" hint-placeholder-val="{{false}}">
-      <div class="box mut">Nesta prévia, a lista de vídeos está em lives3, lives4, lives7, lives12 e lives31. Nos outros canais, ela aparece quando o canal migrar.</div>
-    </sc-if>
-  </sc-if>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
-class Component extends DCLogic {
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <title>YT-Pub X3 Master</title> <script src="https://linnoff88-dev.github.io/arckhe-yt-pub-x3/docs/"></script> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body> <x-dc> <helmet> <style>:root{--bg:#0f1117;--card:#1a1d27;--border:#2a2d3a;--text:#e4e4e7;--muted:#a1a1aa;--accent:#818cf8;--acc2:#6366f1;--green:#4ade80;--yellow:#6c67bd;--red:#f87171;--blue:#60a5fa;--pink:#f472b6;--violet:#a78bfa}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;line-height:1.4}*{box-sizing:border-box}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}h1,h2,h3{margin:0;line-height:1.2}.wrap{max-width:1800px;margin:0 auto;padding:18px 16px 40px}header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}header h1{font-size:22px;font-weight:700}header h1 span{color:var(--accent)}.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:13px}.badge{padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card)}.badge.p{color:var(--yellow);border-color:rgba(234,179,8,.4)}.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.s{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px}.s b{display:block;font-size:24px;font-weight:700}.s span{color:var(--muted);font-size:13px}.green{color:var(--green)}.yellow{color:var(--yellow)}.red{color:var(--red)}.blue{color:var(--blue)}.pink{color:var(--pink)}.violet{color:var(--violet)}.mut{color:var(--muted)}.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.f{min-height:38px;padding:4px 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--muted)}.f.on{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:12px}.inst{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:8px;padding:12px;min-width:0}.inst.warn{border-left-color:var(--yellow)}.inst.bad{border-left-color:var(--red)}.inst.off{border-left-color:#52525b}.ih{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;margin-bottom:10px}.ih h2{font-size:16px;font-weight:700}.ih small{display:block;color:var(--muted);font-size:13px;margin-top:2px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--green)}.dot.warn{background:var(--yellow)}.dot.bad{background:var(--red)}.dot.off{background:#71717a}.tag{flex:none;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06)}.pipes{display:flex;gap:8px;margin-bottom:10px}.pipe{flex:1;min-width:0;border-radius:6px;padding:8px 10px;background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.18)}.pipe.rs{background:rgba(244,114,182,.06);border-color:rgba(244,114,182,.2)}.pt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}.pn{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.pn b{font-size:20px}.pn span{font-size:13px;font-weight:700;color:var(--yellow)}.pl{font-size:13px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}.pl strong{color:var(--text);font-weight:600}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:8px}th{color:var(--muted);font-weight:500;text-align:right;padding:2px 5px}td{text-align:right;padding:2px 5px;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}.chart{background:rgba(255,255,255,.03);border-radius:6px;padding:6px 8px;margin-bottom:8px}.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;color:var(--muted);font-size:13px}.ct{display:flex;gap:3px}.cb{min-width:38px;min-height:30px;padding:1px 6px;font-size:12px;border:0;border-radius:4px;background:rgba(255,255,255,.08);color:var(--muted)}.cb.on{background:var(--acc2);color:#fff}svg{display:block;width:100%;height:58px}.cf{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:2px}.open{width:100%;min-height:40px;background:rgba(99,102,241,.16);border:1px solid rgba(129,140,248,.4);border-radius:6px;font-weight:600;color:#c7d2fe}.open:hover{background:rgba(99,102,241,.3)}.back{min-height:40px;padding:4px 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;margin-bottom:12px}.dt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:10px}.dt h2{font-size:21px}.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:12px}.t{min-height:44px;padding:6px 18px;background:0 0;border:0;border-bottom:2px solid transparent;color:var(--muted);font-weight:600}.t.on{color:var(--text);border-bottom-color:var(--accent)}.box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px}.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.hs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.h{font-size:13px;font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:4px;background:rgba(255,255,255,.07)}.fit{margin:8px 0 0;color:var(--muted)}.fit.no{color:var(--red)}.sw{min-height:42px;min-width:116px;padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,.05);font-weight:600}.sw.on{background:#166534;border-color:#22c55e;color:#dcfce7}.conns{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.conn{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:4px}.conn h3{font-size:15px}.conn p{margin:0;color:var(--muted)}.conn .st2{color:var(--text);font-weight:600}.conn .sw{margin-top:6px;width:100%}.sec{font-size:15px;font-weight:700;margin:14px 0 8px}.vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:10px}.v{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;min-width:0}.v h3{font-size:14.5px;font-weight:600}.v .m{color:var(--muted);font-size:13px}.ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}.d{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:6px;padding:8px}.n{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}.st{font-weight:700;margin-top:1px}.st.ok{color:var(--green)}.st.err{color:var(--red)}.st.wait{color:var(--yellow)}.st.pause,.st.skip{color:var(--muted)}.why{font-size:13px;color:var(--muted)}.as{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.a{min-height:38px;padding:2px 10px;background:0 0;border:1px solid #3f3f50;border-radius:5px;font-size:13px}.a:hover{border-color:var(--accent)}.note{color:var(--muted);font-size:13px;margin:12px 0 0}.links{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}.lk{display:inline-flex;align-items:center;min-height:34px;padding:3px 9px;border:1px solid var(--border);border-radius:5px;background:rgba(255,255,255,.04);color:#c7d2fe;font-size:13px;text-decoration:none}.lk:hover{border-color:var(--accent);color:#fff}.pipe.cut{background:rgba(96,165,250,.07);border-color:rgba(96,165,250,.25);margin-bottom:10px}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </helmet> <div class="wrap"> <header> <h1><span>YT-Pub</span> X3 Master</h1> <div class="meta"> <span class="badge p">Prévia: os botões não publicam nada</span> <span class="badge">1 processo · 1 painel</span> <span>Dados de 18/11 00:33</span> </div> </header> <div class="sum"> <div class="s"><b>{{total}}</b><span>Canais</span></div> <div class="s"><b class="green">{{pub24}}</b><span>Publicados em 24 h</span></div> <div class="s"><b class="yellow">{{filaT}}</b><span>Na fila de imports</span></div> <div class="s"><b class="pink">{{comRs}}</b><span>Canais com RS</span></div> <div class="s"><b class="red">{{naoCabem}}</b><span>Não cabem nos horários</span></div> <div class="s"><b class="mut">{{pausados}}</b><span>Imports pausados</span></div> <div class="s"><b class="red">{{errT}}</b><span>Erros de import (histórico)</span></div> </div> <sc-if value="{{semSel}}" hint-placeholder-val="{{true}}"> <div class="filters"> <sc-for list="{{filtros}}" as="f" hint-placeholder-count="4"> <button type="button" class="{{f.cls}}" aria-pressed="{{f.on}}" onclick="{{f.pick}}">{{f.label}}</button> </sc-for> </div> <div class="grid"> <sc-for list="{{lista}}" as="c" hint-placeholder-count="6"> <div class="{{c.cardCls}}"> <div class="ih"> <div> <h2><span class="{{c.dotCls}}"></span>{{c.id}} <span class="green" style="font-size:13px">{{c.p24}} em 24 h</span></h2> <small>{{c.titulo}}</small> </div> <span class="tag">{{c.estado}}</span> </div> <div class="links"><sc-for list="{{c.links}}" as="k" hint-placeholder-count="3"><a class="lk" href="{{k.u}}" target="_blank" rel="noopener" aria-label="{{k.aria}}">{{k.l}} ↗</a></sc-for></div> <div class="pipes"> <div class="pipe"> <div class="pt green">Import YT</div> <div class="pn"><b class="green">{{c.p24}}</b><span>{{c.prev}}/dia</span></div> <div class="pl">Próx: <strong>{{c.prox}}</strong></div> <div class="pl">Total: <strong>{{c.totPub}}</strong></div> </div> <div class="pipe rs"> <div class="pt pink">RS</div> <div class="pn"><b class="pink">{{c.rsDia}}</b><span>{{c.rsPend}}</span></div> <div class="pl"><strong>{{c.rsNome}}</strong></div> <div class="pl">{{c.rsRede}}</div> </div> </div> <sc-if value="{{c.corteOn}}" hint-placeholder-val="{{false}}"> <div class="pipe cut"> <div class="pt blue">Cortes de lives · ativo</div> <div class="pn"><b class="blue">{{c.cut.h24}}</b><span>1/dia</span></div> <div class="pl">Próx: <strong>{{c.cut.prox}}</strong> · Último: <strong>{{c.cut.ult}}</strong></div> <div class="pl">{{c.cut.ok}} lives cortadas · {{c.cut.pe}} pendente · {{c.cut.er}} erros · {{c.cut.clips}} clips</div> </div> </sc-if> <div class="tw"><table> <thead><tr><th scope="col">Origem</th><th scope="col">Total</th><th scope="col">Pend</th><th scope="col">Pub</th><th scope="col">Erros</th><th scope="col">24h</th></tr></thead> <tbody> <sc-for list="{{c.linhas}}" as="l" hint-placeholder-count="4"> <tr><td class="{{l.cor}}">{{l.n}}</td><td>{{l.a}}</td><td class="yellow">{{l.b}}</td><td class="green">{{l.c}}</td><td class="{{l.eCls}}">{{l.d}}</td><td class="blue">{{l.e}}</td></tr> </sc-for> </tbody> </table></div> <div class="chart"> <div class="ch"><span>Publicações no YouTube</span> <div class="ct"><sc-for list="{{c.periodos}}" as="p" hint-placeholder-count="3"><button type="button" class="{{p.cls}}" aria-pressed="{{p.on}}" onclick="{{p.pick}}">{{p.l}}</button></sc-for></div> </div> <svg viewBox="0 0 320 60" preserveAspectRatio="none" role="img" aria-label="{{c.aria}}"> <polygon points="{{c.area}}" fill="rgba(74,222,128,.12)"></polygon> <polyline points="{{c.pts}}" fill="none" stroke="#4ade80" stroke-width="1.5" vector-effect="non-scaling-stroke"></polyline> </svg> <div class="cf"><span>{{c.ini}}</span><span>pico {{c.max}} · soma {{c.soma}}</span><span>17/11</span></div> </div> <button type="button" class="open" onclick="{{c.pick}}">Abrir canal</button> </div> </sc-for> </div> <p class="note">Metricool: números por marca, de 15 a 17/11. Canais da mesma marca mostram o mesmo total. Pend = posts já agendados.</p> </sc-if> <sc-if value="{{comSel}}" hint-placeholder-val="{{false}}"> <button type="button" class="back" onclick="{{voltar}}">‹ Todos os canais</button> <div class="dt"><h2>{{sel.id}} · {{sel.titulo}}</h2><span class="tag">{{sel.estado}}</span></div> <div class="links"><sc-for list="{{selLinks}}" as="k" hint-placeholder-count="3"><a class="lk" href="{{k.u}}" target="_blank" rel="noopener" aria-label="{{k.aria}}">{{k.l}} ↗</a></sc-for></div> <div class="tabs" role="tablist"> <button type="button" role="tab" class="{{tabYt}}" aria-selected="{{isYt}}" onclick="{{goYt}}">Import YT</button> <button type="button" role="tab" class="{{tabRs}}" aria-selected="{{isRs}}" onclick="{{goRs}}">RS</button> <button type="button" role="tab" class="{{tabCut}}" aria-selected="{{isCut}}" onclick="{{goCut}}">Cortes</button> </div> <sc-if value="{{isYt}}" hint-placeholder-val="{{true}}"> <div class="box"> <div class="row"> <div><div class="mut">Publicação no YouTube</div><strong>{{ytTxt}}</strong></div> <button type="button" class="{{ytCls}}" aria-pressed="{{ytOn}}" onclick="{{toggleYt}}">{{ytBtn}}</button> </div> <div class="hs"><sc-for list="{{sel.horas}}" as="h" hint-placeholder-count="4"><span class="h">{{h}}</span></sc-for></div> <p class="{{fitCls}}">{{fitTxt}}</p> <p class="fit">Na fila de imports agora: {{sel.fila}}.</p> <p class="fit">Capa: feita pelo Codex quando o YouTube permite. Short não leva capa.</p> </div> </sc-if> <sc-if value="{{isRs}}" hint-placeholder-val="{{false}}"> <div class="conns"> <div class="conn"> <h3>Metricool</h3><p class="st2">{{metTitulo}}</p><p>{{metInfo}}</p> <sc-if value="{{temMarca}}" hint-placeholder-val="{{true}}"><button type="button" class="{{rsCls}}" aria-pressed="{{rsOn}}" onclick="{{toggleRs}}">{{rsBtn}}</button></sc-if> </div> <div class="conn"><h3>Blotato</h3><p class="st2">Falta conectar</p><p>Precisa de conta e chave. O conector ainda será construído.</p></div> <div class="conn"><h3>Upload-Post</h3><p class="st2">Desligado</p><p>O conector do yt-pub-livesx2 pode ser aproveitado.</p></div> </div> <p class="fit">Horário das redes: o mesmo do Import YT, com pelo menos 1 h entre posts da mesma marca.</p> </sc-if> <sc-if value="{{isCut}}" hint-placeholder-val="{{false}}"> <div class="box"> <div class="mut">Cortes de lives</div><strong>{{selCut.titulo}}</strong> <p class="fit">{{selCut.info}}</p> <sc-if value="{{selCut.tem}}" hint-placeholder-val="{{false}}"> <div class="hs"><sc-for list="{{selCut.horas}}" as="h" hint-placeholder-count="3"><span class="h">{{h}}</span></sc-for></div> <p class="fit">{{selCut.ok}} lives cortadas de {{selCut.t}} · {{selCut.pe}} pendentes · {{selCut.er}} erros · {{selCut.clips}} clips gerados.</p> </sc-if> </div> </sc-if> <div class="sec">Vídeos do canal</div> <sc-if value="{{temVideos}}" hint-placeholder-val="{{true}}"> <div class="vs"> <sc-for list="{{videos}}" as="v" hint-placeholder-count="4"> <div class="v"> <h3>{{v.t}}</h3><div class="m">{{v.f}}</div> <div class="ds"> <sc-for list="{{v.ds}}" as="d" hint-placeholder-count="2"> <div class="d"> <div class="n">{{d.nome}}</div><div class="{{d.cls}}">{{d.label}}</div><div class="why">{{d.why}}</div> <div class="as"><sc-for list="{{d.acoes}}" as="x" hint-placeholder-count="2"><button type="button" class="a" aria-label="{{x.aria}}" onclick="{{x.go}}">{{x.label}}</button></sc-for></div> </div> </sc-for> </div> </div> </sc-for> </div> </sc-if> <sc-if value="{{semVideos}}" hint-placeholder-val="{{false}}"> <div class="box mut">Nesta prévia, a lista de vídeos está em lives3, lives4, lives7, lives12 e lives31. Nos outros canais, ela aparece quando o canal migrar.</div> </sc-if> </sc-if> </div> </x-dc> <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'> class Component extends DCLogic {
   dados() {
     if (this._d) return this._d;
     const M = {
@@ -322,14 +69,14 @@ class Component extends DCLogic {
       const horas = r[2] ? r[2].split(',') : [], vagas = horas.length * 7, x = byId[r[0]], estoura = r[3] > vagas;
       const p24 = x.i[4] + x.t[4] + x.c[4] + x.y[2], totPub = x.i[2] + x.t[2] + x.c[2] + x.y[0];
       const nv = r[4] ? 'off' : !horas.length ? 'off' : estoura ? 'bad' : x.i[1] > 30 ? 'warn' : 'ok';
-      const estado = r[4] ? 'Pausado' : !horas.length ? 'Sem horário' : estoura ? 'Nêo cabe' : x.i[1] > 30 ? 'Fila cheia' : 'Normal';
+      const estado = r[4] ? 'Pausado' : !horas.length ? 'Sem horário' : estoura ? 'Não cabe' : x.i[1] > 30 ? 'Fila cheia' : 'Normal';
       return { id:r[0], titulo:r[1], horas, sem:r[3], paus:r[4], m:r[5], nota:r[6]||'', vagas, estoura, x, p24, totPub, nv, estado, fila:x.i[1], url:U[r[0]]||'', k:K[r[0]]||null };
     });
     const fora = 'Ficou de fora: era agendado';
     const v = (id,t,f,y,rs,rw) => ({ id, t, f, yt:['ok','Publicado '+y], rs:[rs||'wait', rw||fora] });
     const V = {
-      lives3:[v('58yr','Sua IA só conversa. Você se afoga','9:16','17/11 07:09','err','Conta ou conector nêo confirmado'),v('6I9x','Qual tarefa passar pra IA primeiro?','9:16 · 56 s','17/11 16:00'),v('v5g6','Do chat ao agente: escolha comigo…','9:16 · 51 s','17/11 12:00'),v('HlZT','Meu assistente no Telegram só diz pronto…','9:16 · 54 s','17/11 08:00'),v('a2mN','Saia do chat: aprenda IA de graça…','9:16 · 51 s','16/11 22:26'),v('K3pT','Meu Jarvis fala comigo com a minha voz…','9:16 · 57 s','16/11 21:55')],
-      lives4:[v('paEN','IA falando com seu cliente sozinha?','9:16 · 54 s','17/11 16:00'),v('7yLR','Você virou o estagiário do seu perfil?','9:16 · 55 s','17/11 12:00'),v('AR2v','Enxame de agentes pode quebrar sua empresa','9:16','17/11 09:00','ok','Publicado 17/11 09:10'),v('iDe_','A IA pega o atalho. Mude o caminho…','9:16 · 179 s','17/11 08:10'),v('QDpM','Meu Jarvis dá bom dia e mostra tudo…','9:16 · 55 s','17/11 08:00'),v('8GDr','A IA estraga seu projeto? Caminho curto…','16:9 · 179 s','17/11 07:10','skip','Formato 16:9 nêo vai para Reels e TikTok'),v('jIk3','O agente diz pronto. Quem confere é você…','9:16 · 176 s','17/11 06:06'),v('V-7f','Ela acorda com o trabalho pronto…','16:9 · 194 s','17/11 05:01','skip','Formato 16:9 e mais de 3 minutos'),v('aYp5','O trabalho de escritório vai acabar','9:16 · 56 s','17/11 00:04','ok','Publicado 17/11 01:14'),v('-kD2','Seu medo do terminal deixa sua IA parada…','9:16 · 54 s','16/11 22:27'),v('_h39','Crie seu Jarvis em 6 etapas gratuitas…','9:16 · 53 s','16/11 21:57')],
+      lives3:[v('58yr','Sua IA só conversa. Você se afoga','9:16','17/11 07:09','err','Conta ou conector não confirmado'),v('6I9x','Qual tarefa passar pra IA primeiro?','9:16 · 56 s','17/11 16:00'),v('v5g6','Do chat ao agente: escolha comigo…','9:16 · 51 s','17/11 12:00'),v('HlZT','Meu assistente no Telegram só diz pronto…','9:16 · 54 s','17/11 08:00'),v('a2mN','Saia do chat: aprenda IA de graça…','9:16 · 51 s','16/11 22:26'),v('K3pT','Meu Jarvis fala comigo com a minha voz…','9:16 · 57 s','16/11 21:55')],
+      lives4:[v('paEN','IA falando com seu cliente sozinha?','9:16 · 54 s','17/11 16:00'),v('7yLR','Você virou o estagiário do seu perfil?','9:16 · 55 s','17/11 12:00'),v('AR2v','Enxame de agentes pode quebrar sua empresa','9:16','17/11 09:00','ok','Publicado 17/11 09:10'),v('iDe_','A IA pega o atalho. Mude o caminho…','9:16 · 179 s','17/11 08:10'),v('QDpM','Meu Jarvis dá bom dia e mostra tudo…','9:16 · 55 s','17/11 08:00'),v('8GDr','A IA estraga seu projeto? Caminho curto…','16:9 · 179 s','17/11 07:10','skip','Formato 16:9 não vai para Reels e TikTok'),v('jIk3','O agente diz pronto. Quem confere é você…','9:16 · 176 s','17/11 06:06'),v('V-7f','Ela acorda com o trabalho pronto…','16:9 · 194 s','17/11 05:01','skip','Formato 16:9 e mais de 3 minutos'),v('aYp5','O trabalho de escritório vai acabar','9:16 · 56 s','17/11 00:04','ok','Publicado 17/11 01:14'),v('-kD2','Seu medo do terminal deixa sua IA parada…','9:16 · 54 s','16/11 22:27'),v('_h39','Crie seu Jarvis em 6 etapas gratuitas…','9:16 · 53 s','16/11 21:57')],
       lives7:[v('ZSXx','Deixe a IA conduzir a tarefa…','9:16 · 57 s','17/11 16:00'),v('csCk','Montar o agente é fácil. Difícil é…','9:16 · 53 s','17/11 12:00'),v('XG1p','Seu Jarvis pode melhorar toda semana…','9:16 · 55 s','17/11 08:00'),v('VSq7','Suas publicações só saem quando você…','9:16 · 54 s','16/11 22:28'),v('QaQ7','Seu agente de IA grátis no PC…','9:16 · 54 s','16/11 21:58')],
       lives12:[v('FC5r','5 níveis de IA para responder um e-mail…','9:16 · 55 s','17/11 16:00'),v('v-Y8','Seu Jarvis ligado no primeiro dia…','9:16 · 55 s','17/11 12:00'),v('C5D_','Você ainda digita pra IA?…','9:16 · 57 s','17/11 08:00'),v('P2J4','Você tem IA, mas nenhum agente…','9:16 · 52 s','16/11 22:30'),v('WDY2','Sua IA errou feio? Desça um nível…','9:16 · 55 s','16/11 21:44')],
       lives31:[v('3hQY','Seu cliente esperou resposta e foi embora…','9:16 · 53 s','17/11 12:00'),v('Kt0U','Meu agente de IA tem 87 linhas…','9:16 · 56 s','17/11 08:00'),v('Nj1c','Se o chat cair amanhê, o que sobra…','9:16 · 54 s','16/11 22:44'),v('8fv-','Seu Jarvis travou? Siga estas 6 etapas…','9:16 · 56 s','16/11 22:03')]
@@ -351,11 +98,11 @@ class Component extends DCLogic {
 
   corte(c) {
     const k = c.k;
-    if (!k) return { tem:false, titulo:'Sem cortes', info:'Este canal nêo tem lives para cortar.', horas:[] };
+    if (!k) return { tem:false, titulo:'Sem cortes', info:'Este canal não tem lives para cortar.', horas:[] };
     const horas = k[7].split(','), ativo = c.id === 'lives1';
     const base = { tem:true, t:k[0], pe:k[1], ok:k[2], er:k[3], h24:k[4], ult:k[5], clips:k[6], horas, prox:this.proximo(horas) };
     if (ativo) return { ...base, titulo:'Ativo: até 1 live por dia', info:'Próximo horário: '+base.prox+'. Último corte: '+k[5]+'. Os clipes prontos entram na fila deste canal.' };
-    if (c.id === 'lives11') return { ...base, titulo:'Parado', info:'Nêo está pausado na configuraçêo, mas o último corte foi em '+k[5]+'.' };
+    if (c.id === 'lives11') return { ...base, titulo:'Parado', info:'Não está pausado na configuração, mas o último corte foi em '+k[5]+'.' };
     return { ...base, titulo:'Desligado', info:'Último corte: '+k[5]+'.' };
   }
 
@@ -379,7 +126,7 @@ class Component extends DCLogic {
     const s = this.state || {}, set = o => this.setState(o);
     const selId = s.sel || null, tab = s.tab || 'yt', filtro = s.filtro || 'todos';
     const st = s.st || {}, ytMap = s.yt || {}, rsMap = s.rs || {}, per = s.per || {};
-    const FS = [['todos','Todos',()=>true],['rs','Com RS',c=>!!c.m],['nao','Nêo cabem',c=>c.estoura],['fila','Fila cheia',c=>c.fila>30],['pausa','Pausados',c=>c.paus]];
+    const FS = [['todos','Todos',()=>true],['rs','Com RS',c=>!!c.m],['nao','Não cabem',c=>c.estoura],['fila','Fila cheia',c=>c.fila>30],['pausa','Pausados',c=>c.paus]];
     const filtros = FS.map(f => ({ label:f[1], on:filtro===f[0], cls:'f'+(filtro===f[0]?' on':''), pick:()=>set({filtro:f[0]}) }));
     const regra = FS.find(f => f[0]===filtro)[2];
     const linha = (n,cor,r) => ({ n, cor, a:r[0], b:r[1], c:r[2], d:r[3], e:r[4], eCls:r[3]>0?'red':'mut' });
@@ -415,14 +162,52 @@ class Component extends DCLogic {
     const rsNome = sel.m ? 'RS · '+sel.m.n : 'RS';
     const videos = (V[sel.id]||[]).map(v => ({ ...v, ds:[dest(v,'yt','YouTube',v.yt), dest(v,'rs',rsNome,v.rs)] }));
     const n = sel.horas.length;
-    const fitTxt = !n ? 'Este canal ainda nêo tem horário de import.' : (sel.estoura?'Nêo cabe: chegaram ':'Cabe: chegaram ')+sel.sem+' vídeos em 7 dias, e os '+n+(n===1?' horário dêo ':' horários dêo ')+sel.vagas+' vagas por semana.';
+    const fitTxt = !n ? 'Este canal ainda não tem horário de import.' : (sel.estoura?'Não cabe: chegaram ':'Cabe: chegaram ')+sel.sem+' vídeos em 7 dias, e os '+n+(n===1?' horário dão ':' horários dão ')+sel.vagas+' vagas por semana.';
     return { ...base, sel, videos, temVideos:videos.length>0, semVideos:videos.length===0,
       isYt:tab==='yt', isRs:tab==='rs', tabYt:'t'+(tab==='yt'?' on':''), tabRs:'t'+(tab==='rs'?' on':''), goYt:()=>set({tab:'yt'}), goRs:()=>set({tab:'rs'}), isCut:tab==='cut', tabCut:'t'+(tab==='cut'?' on':''), goCut:()=>set({tab:'cut'}), selCut:this.corte(sel), selLinks:this.links(sel),
       ytOn, ytTxt:ytOn?'Ligada: 1 vídeo por horário':'Pausada: a fila fica guardada', ytBtn:ytOn?'Ligado':'Desligado', ytCls:'sw'+(ytOn?' on':''), toggleYt:()=>set({yt:{...ytMap,[sel.id]:!ytOn}}),
       fitTxt, fitCls:'fit'+(sel.estoura?' no':''), temMarca:!!sel.m, rsOn, rsBtn:rsOn?'Ligado':'Desligado', rsCls:'sw'+(rsOn?' on':''), toggleRs:()=>set({rs:{...rsMap,[sel.id]:!rsOn}}),
       metTitulo:sel.m?'Marca '+sel.m.n:'Sem marca', metInfo:sel.m?sel.m.r+'. Conta '+sel.m.c+'.':(sel.nota||'Escolha uma marca para este canal publicar nas redes.') };
   }
-}
-</script>
-</body>
-</html>
+} </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
